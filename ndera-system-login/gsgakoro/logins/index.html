@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student logins — NDERA SYSTEM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="../assets/img/ndera-logo.svg">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/dashboard.css">
+<link rel="stylesheet" href="../css/reports.css">
+<link rel="stylesheet" href="../css/students.css">
+<link rel="stylesheet" href="../css/permission-requests.css">
+<link rel="stylesheet" href="../css/polish.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" defer></script>
+</head>
+<body>
+
+<div class="shell">
+
+  <aside class="sidebar">
+    <div class="sidebar__brand">
+      <a href="../dashboard-admin/" class="sidebar__logo-link" aria-label="NDERA SYSTEM home">
+        <img src="../assets/img/ndera-logo.svg" alt="NDERA SYSTEM" class="sidebar__logo">
+      </a>
+      <p class="sidebar__title">GS GAKORO</p>
+    </div>
+
+    <nav class="sidebar__nav" aria-label="Main navigation">
+      <a class="sidebar__link" href="../dashboard-admin/">Dashboard</a>
+      <a class="sidebar__link" href="../students/">Students</a>
+      <a class="sidebar__link" href="../classes/">Classes</a>
+      <a class="sidebar__link" href="../offenses/">Offenses</a>
+      <a class="sidebar__link" href="../evaluation/">Evaluation</a>
+      <a class="sidebar__link" href="../reports/">Reports</a>
+      <a class="sidebar__link sidebar__link--active" href="../logins/">Student logins</a>
+      <a class="sidebar__link" href="../users/">Users</a>
+      <a class="sidebar__link" href="../counseling/">Counseling</a>
+      <a class="sidebar__link" href="../letters/">Letters</a>
+      <a class="sidebar__link" href="../announcements/">Announcements</a>
+      <a class="sidebar__link" href="../permission-requests/">Permission requests</a>
+    </nav>
+
+    <div class="sidebar__footer">
+      <p class="sidebar__user" id="user-name">Loading…</p>
+      <p class="sidebar__role" id="user-role">&nbsp;</p>
+      <button class="sidebar__logout" id="logout-btn" type="button">Sign out</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div><h1 class="topbar__title">Student logins</h1>
+      <p class="topbar__subtitle">Who is using the student portal.</p></div>
+      <button class="secondary-action" id="export-btn" type="button" disabled>Export to Excel</button>
+    </header>
+    <p class="range-summary" id="summary" role="status">Loading…</p>
+    <section class="panel"><div class="panel__header"><h2 class="panel__title">By class</h2></div>
+      <table class="data-table"><thead><tr><th>Class</th><th>Students</th><th>Ever logged in</th><th>Last 7 days</th><th>Weekly rate</th></tr></thead><tbody id="class-body"><tr><td colspan="5" class="data-table__empty">Loading…</td></tr></tbody></table></section>
+    <section class="panel"><div class="panel__header"><h2 class="panel__title">Students</h2></div>
+      <div class="field"><label class="field__label" for="filter">Show</label>
+      <select class="field__input" id="filter"><option value="all">All students</option><option value="never">Never logged in</option><option value="week">Logged in during the last 7 days</option></select></div>
+      <table class="data-table"><thead><tr><th>Student</th><th>Class</th><th>Student code</th><th>Last login</th><th>Visits</th></tr></thead><tbody id="student-body"><tr><td colspan="5" class="data-table__empty">Loading…</td></tr></tbody></table></section>
+  </main>
+</div>
+
+<script src="../js/polish.js" defer></script>
+<script src="../js/vendor/supabase-js-2.112.3.min.js" defer></script>
+<script type="module" src="../js/logins.js"></script>
+</body>
+</html>
